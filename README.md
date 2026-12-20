@@ -26,7 +26,7 @@ A minimal HTTP/S beacon and listener prototype in Go for studying periodic check
 ## Setup & Usage
 
 ```bash
-git clone [https://github.com/ikpehlivan/Go-C2-Beacon](https://github.com/ikpehlivan/Go-C2-Beacon)
+git clone https://github.com/ikpehlivan/Go-C2-Beacon
 cd Go-C2-Beacon
 go mod init Go-C2-Beacon
 
