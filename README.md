@@ -29,11 +29,11 @@ wraps payloads with AES-256-GCM.
 It is intentionally small so you can read every file end to end instead of
 digging through a framework:
 
-- **Shared cryptography (`common/crypto.go`)** — isolates encryption and decryption
+- **Shared cryptography (`common/crypto.go`)** - isolates encryption and decryption
   so the agent and server agree on packet format.
-- **Listener (`server/main.go`)** — accepts beacon check-ins, manages queued
+- **Listener (`server/main.go`)** - accepts beacon check-ins, manages queued
   work, and decrypts incoming payloads.
-- **Agent (`agent/main.go`)** — performs periodic check-ins with jitter, fetches
+- **Agent (`agent/main.go`)** - performs periodic check-ins with jitter, fetches
   encrypted tasks, and returns results.
 
 ## Component breakdown
@@ -107,4 +107,4 @@ assess. The author takes no responsibility for misuse.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
