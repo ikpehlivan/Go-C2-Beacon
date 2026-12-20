@@ -1,56 +1,42 @@
 <p align="center">
-<img src="assets/logo.png" width="400" alt="Go-C2-Beacon Logo">
+  <img src="assets/logo.png" width="380" alt="Go-C2-Beacon Logo">
 </p>
 
 # Go-C2-Beacon
-Go-C2-Beacon is a lightweight, stealth-focused Command & Control (C2) framework written in Go (Golang). It is designed for security researchers and Red Team practitioners to demonstrate beaconing mechanisms, encrypted communication channels, and operational security (OPSEC) in a simulated environment.
 
-# 🎯 Project Overview
-In a modern Red Teaming engagement, maintaining a stealthy communication channel with a compromised host is critical. **Go-C2-Beacon** implements a minimalist agent-server architecture using HTTP/S with built-in encryption and traffic randomization to bypass basic network monitoring solutions.
+A minimal HTTP/S beacon and listener prototype in Go for studying periodic check-ins, jitter, and AES-256-GCM packet encryption in isolated lab environments.
 
-# Features
-- **Golang Powered:** Highly portable, statically linked binaries that are difficult to signature-base detect.
-- **AES-256-GCM Encryption:** All communications (commands and results) are encrypted end-to-end.
-- **Stealth Beaconing (Jitter):** Implements randomized sleep intervals to break "heartbeat" patterns and evade traffic analysis.
-- **Minimalist Agent:** Designed to have a tiny footprint on the target system.
-- **Modular Command Execution:** Easily extendable to support file exfiltration, persistence, or lateral movement modules.
+## Repository Layout
 
-# 🏗️ Architecture
-1.  **Server (Command Center):** A Python or Go-based listener that manages the command queue and decrypts incoming agent data.
-2.  **Agent (The Beacon):** A Go-based executable that checks in periodically to fetch and execute encrypted tasks.
+- `common/crypto.go` — AES-256-GCM encryption and decryption helpers
+- `server/main.go` — Listener managing queued tasks and decrypting incoming beacon payloads
+- `agent/main.go` — Client checking in on a schedule, pulling encrypted work, and returning output
+- `assets/logo.png` — Repository logo
 
-# 🛠️ Technical Details
-# Traffic Obfuscation
-The agent mimics legitimate browser traffic by utilizing custom HTTP headers and randomized check-in intervals. This simulates real-world adversary behavior where consistency is avoided.
+## Details
 
-# Cryptography
-Every packet sent over the wire is encrypted using **Advanced Encryption Standard (AES) in Galois/Counter Mode (GCM)**, ensuring both confidentiality and authenticity of the commands.
+- **Transport & OPSEC:** Uses custom HTTP headers and jittered intervals to avoid fixed check-in cadences; not a substitute for TLS verification or production EDR/NDR testing.
+- **Cryptography:** Wraps payloads with AES-256-GCM for confidentiality and integrity. Review key and nonce handling before running outside a local testbed.
 
+## Prerequisites
 
-# Prerequisites
 - Go 1.20+
-- A Linux/Windows environment for testing
+- An isolated lab or test network
 
-# Installation & Usage
-```
-1. Clone the repository:
-git clone https://github.com/ikpehlivan/go-c2-beacon
-cd go-c2-beacon
+## Setup & Usage
 
-2. Initialize modules:
-Bash
+```bash
+git clone [https://github.com/ikpehlivan/Go-C2-Beacon](https://github.com/ikpehlivan/Go-C2-Beacon)
+cd Go-C2-Beacon
 go mod init Go-C2-Beacon
 
-3. Run the Server:
-Bash
+# Server
 go run server/main.go
 
-4. Run the Agent:
-Bash
+# Agent
 go run agent/main.go
-```
 
-# ⚖️ Ethical Use & Disclaimer
-Go-C2-Beacon is created for educational and authorized security assessment purposes only. Unauthorized access to computer systems is illegal. The developer is not responsible for any misuse or damage caused by this tool. Always ensure you have explicit, written consent before performing any security testing.
-- Developed by İlteriş Kaan Pehlivan
-Offensive Security Researcher · Penetration Tester
+# Scope & Disclaimer
+For education, lab work, and authorized assessments with written permission only. Do not use against systems you are not authorized to test.
+
+* İlteriş Kaan Pehlivan — Offensive Security Researcher / Penetration Tester
