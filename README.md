@@ -8,10 +8,10 @@ A minimal HTTP/S beacon and listener prototype in Go for studying periodic check
 
 ## Repository Layout
 
-- `common/crypto.go` — AES-256-GCM encryption and decryption helpers
-- `server/main.go` — Listener managing queued tasks and decrypting incoming beacon payloads
-- `agent/main.go` — Client checking in on a schedule, pulling encrypted work, and returning output
-- `assets/logo.png` — Repository logo
+- `common/crypto.go` - AES-256-GCM encryption and decryption helpers
+- `server/main.go` - Listener managing queued tasks and decrypting incoming beacon payloads
+- `agent/main.go` - Client checking in on a schedule, pulling encrypted work, and returning output
+- `assets/logo.png` - Repository logo
 
 ## Details
 
@@ -35,8 +35,8 @@ go run server/main.go
 
 # Agent
 go run agent/main.go
-
+```
 # Scope & Disclaimer
 For education, lab work, and authorized assessments with written permission only. Do not use against systems you are not authorized to test.
 
-* İlteriş Kaan Pehlivan — Offensive Security Researcher / Penetration Tester
+* İlteriş Kaan Pehlivan - Offensive Security Researcher/Penetration Tester
